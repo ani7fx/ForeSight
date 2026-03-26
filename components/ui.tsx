@@ -20,10 +20,12 @@ export function ScorePill({
   label,
   value,
   tone = "blue",
+  className = "",
 }: {
   label: string;
   value: string | number;
   tone?: "blue" | "teal" | "gold";
+  className?: string;
 }) {
   const styles = {
     blue: "border-blue-100 bg-blue-50 text-blue-700",
@@ -32,9 +34,9 @@ export function ScorePill({
   }[tone];
 
   return (
-    <div className={`rounded-2xl border px-4 py-3 ${styles}`}>
+    <div className={`rounded-2xl border px-4 py-3 ${styles} ${className}`}>
       <p className="text-xs font-semibold uppercase tracking-[0.18em]">{label}</p>
-      <p className="mt-2 text-2xl font-semibold">{value}</p>
+      <p className="mt-2 text-[1.75rem] font-semibold leading-tight tracking-tight text-balance">{value}</p>
     </div>
   );
 }

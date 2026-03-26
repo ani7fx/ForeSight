@@ -49,6 +49,15 @@ const defaultSegments: SegmentName[] = [
   "Busy parents looking for convenience",
 ];
 
+const segmentDisplayNames: Record<SegmentName, string> = {
+  "Gen Z trend-driven shoppers": "Gen Z shoppers",
+  "Busy parents looking for convenience": "Busy parents",
+  "Budget-conscious students": "Budget students",
+  "Health-conscious millennials": "Health millennials",
+  "B2B decision-makers": "B2B decision-makers",
+  "Luxury-oriented professionals": "Luxury professionals",
+};
+
 export default function HomePage() {
   const [campaign, setCampaign] = useState<CampaignInput>(defaultCampaign);
   const [selectedSegments, setSelectedSegments] = useState<SegmentName[]>(defaultSegments);
@@ -134,7 +143,7 @@ export default function HomePage() {
 
   return (
     <main className="min-h-screen bg-grain">
-      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1800px] px-4 py-8 sm:px-6 lg:px-10 2xl:px-14">
         <section className="relative overflow-hidden rounded-[32px] border border-white/60 bg-slate-950 px-6 py-10 text-white shadow-soft sm:px-10">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(56,189,248,0.22),transparent_28%),radial-gradient(circle_at_85%_15%,rgba(45,212,191,0.18),transparent_22%)]" />
           <div className="relative grid gap-10 lg:grid-cols-[1.3fr_0.7fr] lg:items-end">
@@ -189,7 +198,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="mt-8 grid gap-8 xl:grid-cols-[1.05fr_0.95fr]">
+        <section className="mt-8 grid gap-8 xl:grid-cols-[0.78fr_1.22fr]">
           <SectionCard>
             <div className="mb-6 flex items-center justify-between gap-4">
               <div>
@@ -326,11 +335,11 @@ export default function HomePage() {
                   <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
                     <ScorePill label="Campaign score" value={result.overallScore} tone="blue" />
                     <ScorePill label="Confidence" value={result.confidence} tone="gold" />
-                    <ScorePill label="Best segment" value={result.bestSegment.split(" ")[0]} tone="teal" />
-                    <ScorePill label="Weakest segment" value={result.weakestSegment.split(" ")[0]} />
+                    <ScorePill label="Best segment" value={segmentDisplayNames[result.bestSegment]} tone="teal" />
+                    <ScorePill label="Weakest segment" value={segmentDisplayNames[result.weakestSegment]} />
                   </div>
 
-                  <div className="grid gap-6 xl:grid-cols-[1fr_0.95fr]">
+                  <div className="grid gap-6 xl:grid-cols-[1.05fr_0.95fr]">
                     <div className="rounded-3xl border border-slate-200 bg-slate-50 p-4">
                       <div className="mb-4 flex items-center gap-2">
                         <Target className="h-4 w-4 text-blue-700" />
@@ -414,7 +423,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="mt-8 grid gap-8 xl:grid-cols-[0.95fr_1.05fr]">
+        <section className="mt-8 grid gap-8 xl:grid-cols-[0.82fr_1.18fr]">
           <SectionCard>
             <div className="flex items-center justify-between">
               <div>

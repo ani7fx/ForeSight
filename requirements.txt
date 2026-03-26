@@ -1,0 +1,14 @@
+# ForeSight runtime requirements
+#
+# This project is a Next.js / TypeScript web app, so its actual package
+# dependencies are managed in package.json rather than through Python.
+# This file exists as a simple setup guide for anyone trying to run it.
+
+node>=20
+npm>=10
+
+# Install app dependencies with:
+# npm install
+#
+# Run locally with:
+# npm run dev
